@@ -453,3 +453,41 @@
 .high-contrast .internal-tab[aria-current='page'] {
   outline: 1px solid var(--focus-color);
 }
+
+/* Preserve keyboard access and avoid clipped controls in compact page panels. */
+.internal-tabs:focus-within {
+  scrollbar-width: thin;
+}
+.internal-tab:focus-visible,
+.settings-rail__item:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+.internal-content,
+.settings-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 560px) {
+  .internal-tools .internal-search {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+  }
+  .internal-search kbd {
+    display: none;
+  }
+  .internal-toolbar {
+    padding-inline: 14px;
+  }
+  .settings-body .ui-settings-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .settings-body .ui-settings-row__control {
+    max-width: 100%;
+  }
+  .settings-body__head {
+    align-items: flex-start;
+  }
+}

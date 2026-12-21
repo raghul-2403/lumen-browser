@@ -79,7 +79,8 @@ describe('shared control semantics', () => {
 
     const colour = html(<ColorPicker value="#10B981" onChange={() => undefined} />);
     expect(colour).toContain('aria-label="Custom accent colour"');
-    expect(colour).toContain('aria-pressed="true"');
+    expect(colour).toContain('value="#10B981"');
+    expect(html(<ColorPicker value="#007AFF" onChange={() => undefined} />)).toContain('aria-pressed="true"');
   });
 
   test('picker renders selected label with listbox trigger semantics', () => {

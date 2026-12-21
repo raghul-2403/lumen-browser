@@ -17,9 +17,9 @@ export function SettingsRow({ label, description, children, stacked = false }: S
         <span className="ui-settings-row__label" id={id}>
           {label}
         </span>
-        {description ? <p className="ui-settings-row__description">{description}</p> : null}
+        {description ? <p className="ui-settings-row__description" id={`${id}-description`}>{description}</p> : null}
       </div>
-      <div className="ui-settings-row__control" role="group" aria-labelledby={id}>
+      <div className="ui-settings-row__control" role="group" aria-labelledby={id} aria-describedby={description ? `${id}-description` : undefined}>
         {children}
       </div>
     </div>
