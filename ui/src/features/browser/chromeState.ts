@@ -31,9 +31,10 @@ export function formatCommittedAddress(tab: Pick<BrowserTab, 'host' | 'url'>): s
 export function shouldKeepToolbarRevealed(params: {
   hovered: boolean;
   editing: boolean;
+  focusedWithin?: boolean;
   toolbarRevealed?: boolean;
 }): boolean {
-  return Boolean(params.hovered || params.editing || params.toolbarRevealed);
+  return Boolean(params.hovered || params.editing || params.focusedWithin || params.toolbarRevealed);
 }
 
 /** Returns whether a tab or active chrome surface should render loading affordances. */

@@ -14,6 +14,7 @@ export function ToolbarChrome({ state, bridge }: { state: BrowserState; bridge: 
   const [value, setValue] = useState(committedLabel);
   const [revealed, setRevealed] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [focusedWithin, setFocusedWithin] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const editingAddress = useRef(false);
   const selectAfterValueCommit = useRef(false);
@@ -74,6 +75,7 @@ export function ToolbarChrome({ state, bridge }: { state: BrowserState; bridge: 
   const stayRevealed = shouldKeepToolbarRevealed({
     hovered: revealed,
     editing,
+    focusedWithin,
     toolbarRevealed: state.toolbarRevealed,
   });
   const classes = shellClasses(
@@ -84,6 +86,16 @@ export function ToolbarChrome({ state, bridge }: { state: BrowserState; bridge: 
     <div
       className={classes}
       style={shellStyle(state)}
+      onFocusCapture={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        setFocusedWithin(true);
+        bridge.dispatch({ type: 'setChromeFocus', focused: true });
+      }}
+      onBlurCapture={(event) => {
+        if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+        setFocusedWithin(false);
+        bridge.dispatch({ type: 'setChromeFocus', focused: false });
+      }}
       onPointerDown={(event) => {
         if (event.button !== 0) return;
         const target = event.target as HTMLElement | null;
@@ -154,13 +166,13 @@ export function ToolbarChrome({ state, bridge }: { state: BrowserState; bridge: 
             setEditing(true);
             setValue(active.url);
             selectAfterValueCommit.current = true;
-            bridge.dispatch({ type: 'setChromeFocus', focused: true });
+
           }}
           onBlur={() => {
             editingAddress.current = false;
             setEditing(false);
             setValue(committedLabel);
-            bridge.dispatch({ type: 'setChromeFocus', focused: false });
+
           }}
           onKeyDown={(event) => {
             if (event.key === 'Escape') {

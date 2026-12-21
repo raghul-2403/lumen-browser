@@ -113,7 +113,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  min-height: 27px;
+  min-height: var(--control-md);
   padding: 3px var(--space-2);
   color: var(--text-secondary);
   background: transparent;
@@ -446,7 +446,7 @@
 
 .native-toolbar .ui-field.omnibox:focus-within {
   background: var(--bg-control-hover);
-  border-color: var(--border-hairline);
+  border-color: var(--focus-color);
   box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
@@ -465,6 +465,48 @@
   .native-sidebar .tab-title,
   .native-sidebar .tab-menu-trigger,
   .native-sidebar .tab-close {
+    display: none;
+  }
+}
+
+/* Keep the native chrome controls readable and focus-visible at narrow widths. */
+.native-toolbar .toolbar-address {
+  min-width: 0;
+}
+
+.native-sidebar .tab-main:focus-visible,
+.native-sidebar .tab-group-heading:focus-visible,
+.native-sidebar .footer-action:focus-visible,
+.native-toolbar .ui-icon-button:focus-visible {
+  outline: 2px solid var(--focus-color);
+  outline-offset: -2px;
+}
+
+.native-sidebar .tab-item.active .tab-main {
+  font-weight: var(--weight-semibold);
+}
+
+.native-sidebar .footer-action {
+  min-height: var(--control-md);
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 540px) {
+  .native-toolbar {
+    gap: 2px;
+    padding-inline: var(--space-1);
+  }
+
+  .native-toolbar .window-controls-box {
+    margin-inline-end: 0;
+    gap: 0;
+  }
+
+  .native-toolbar .toolbar-nav {
+    gap: 0;
+  }
+
+  .native-toolbar .omnibox-shortcut {
     display: none;
   }
 }

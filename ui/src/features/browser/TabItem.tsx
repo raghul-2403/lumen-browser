@@ -116,6 +116,7 @@ export function TabItem({
         title={tab.title}
         aria-label={tab.title}
         aria-current={tab.active ? 'page' : undefined}
+        aria-busy={loading || undefined}
       >
         <span className="favicon"><TabFavicon tab={tab} loading={loading} /></span>
         <span className="tab-title">{tab.title}</span>

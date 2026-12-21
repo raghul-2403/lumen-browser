@@ -22,6 +22,7 @@ describe('chromeState helpers for unified sidebar and address bar', () => {
     expect(shouldKeepToolbarRevealed({ hovered: true, editing: false, toolbarRevealed: false })).toBe(true);
     expect(shouldKeepToolbarRevealed({ hovered: false, editing: true, toolbarRevealed: false })).toBe(true);
     expect(shouldKeepToolbarRevealed({ hovered: false, editing: false, toolbarRevealed: true })).toBe(true);
+    expect(shouldKeepToolbarRevealed({ hovered: false, editing: false, focusedWithin: true })).toBe(true);
   });
 
   test('tracks loading state for per-tab and active global loads', () => {
@@ -43,6 +44,7 @@ describe('SidebarChrome, TabItem, and ToolbarChrome markup contracts', () => {
     );
     expect(activeHtml).toContain('aria-current="page"');
     expect(activeHtml).toContain('is-loading');
+    expect(activeHtml).toContain('aria-busy="true"');
 
     const inactiveHtml = renderToStaticMarkup(
       <TabItem tab={inactiveTab} bridge={bridge} isGlobalLoading={false} onActivate={() => undefined} onClose={() => undefined} />,
@@ -62,5 +64,6 @@ describe('SidebarChrome, TabItem, and ToolbarChrome markup contracts', () => {
     );
     expect(rightCollapsedHtml).toContain('sidebar-collapsed');
     expect(rightCollapsedHtml).toContain('sidebar-right');
+    expect(rightCollapsedHtml).toContain('aria-label="Downloads"');
   });
 });

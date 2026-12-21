@@ -77,7 +77,7 @@ export function SidebarChrome({ state, bridge }: { state: BrowserState; bridge: 
           </section>
         ))}
       </div>
-      <Button variant="ghost" className="footer-action" onClick={() => bridge.dispatch({ type: 'openDownloads' })}>
+      <Button variant="ghost" className="footer-action" aria-label="Downloads" title="Downloads" onClick={() => bridge.dispatch({ type: 'openDownloads' })}>
         <Icon as={Download} size="sm" />
         <span>Downloads</span>
         {state.downloads.length > 0 ? <b>{state.downloads.filter((item) => item.status === 'downloading').length || state.downloads.length}</b> : null}
