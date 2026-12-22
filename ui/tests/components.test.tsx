@@ -77,7 +77,7 @@ describe('shared control semantics', () => {
     expect(slider).toContain('aria-label="Sidebar width"');
     expect(slider).toContain('240px');
 
-    const colour = html(<ColorPicker value="#10B981" onChange={() => undefined} />);
+    const colour = html(<ColorPicker value="#007AFF" onChange={() => undefined} />);
     expect(colour).toContain('aria-label="Custom accent colour"');
     expect(colour).toContain('aria-pressed="true"');
   });
